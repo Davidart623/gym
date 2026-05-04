@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker | IronCore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <h1>IronCore</h1>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+        <button class="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+        <nav class="nav-links">
+            <a href="gym.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="plans.html">Plans</a>
+            <a href="daily.html">Daily</a>
+            <a href="progress.html">Progress</a>
+            <a href="gym.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero secondary">
+        <div class="hero-text">
+            <h2>Track your progress and stay on target.</h2>
+            <p>Record your weight, height, goals, and body type so IronCore can keep your journey on track.</p>
+            <p class="hero-tagline">Save your progress locally and revisit it any time you return.</p>
+        </div>
+    </section>
+
+    <section class="section animate-on-scroll">
+        <h2>Progress Tracker</h2>
+        <p>Enter your current stats and choose the body type you want to achieve. Your selections will be stored locally so you can review them later.</p>
+
+        <form id="progress-form" class="progress-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="current-weight">Current Weight (kg)</label>
+                    <input type="number" id="current-weight" name="currentWeight" min="25" max="300" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal-weight">Goal Weight (kg)</label>
+                    <input type="number" id="goal-weight" name="goalWeight" min="25" max="300" required>
+                </div>
+                <div class="form-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" name="height" min="100" max="250" required>
+                </div>
+                <div class="form-group">
+                    <label for="body-fat">Body Fat (%)</label>
+                    <input type="number" id="body-fat" name="bodyFat" min="5" max="60">
+                </div>
+            </div>
+
+            <div class="body-type-section">
+                <h3>Choose your goal body type</h3>
+                <div class="body-type-grid">
+                    <label class="body-type-option">
+                        <input type="radio" name="bodyType" value="Lean" checked>
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80" alt="Lean body type">
+                        <strong>Lean</strong>
+                        <span>Trim and defined, focused on conditioning and tone.</span>
+                    </label>
+                    <label class="body-type-option">
+                        <input type="radio" name="bodyType" value="Athletic">
+                        <img src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?auto=format&fit=crop&w=600&q=80" alt="Athletic body type">
+                        <strong>Athletic</strong>
+                        <span>Well-rounded strength and endurance for a powerful, agile body.</span>
+                    </label>
+                    <label class="body-type-option">
+                        <input type="radio" name="bodyType" value="Strong">
+                        <img src="https://images.unsplash.com/photo-1517964603305-0cf1a7ca1e2d?auto=format&fit=crop&w=600&q=80" alt="Strong body type">
+                        <strong>Strong</strong>
+                        <span>Muscular and forceful, designed for strength gains and power.</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="goal-description">Your goal description</label>
+                <textarea id="goal-description" name="goalDescription" rows="4" placeholder="Describe your objective..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Save Progress</button>
+            <button type="button" id="clear-progress" class="secondary-btn">Clear Saved Data</button>
+        </form>
+    </section>
+
+    <section class="section accent-section animate-on-scroll">
+        <h2>Your current tracking profile</h2>
+        <div class="summary-grid" id="progress-summary">
+            <div class="summary-card">
+                <strong>Current Weight</strong>
+                <p id="summary-weight">—</p>
+            </div>
+            <div class="summary-card">
+                <strong>Goal Weight</strong>
+                <p id="summary-goal-weight">—</p>
+            </div>
+            <div class="summary-card">
+                <strong>Height</strong>
+                <p id="summary-height">—</p>
+            </div>
+            <div class="summary-card">
+                <strong>Goal Type</strong>
+                <p id="summary-body-type">—</p>
+            </div>
+            <div class="summary-card wide-card">
+                <strong>Goal Notes</strong>
+                <p id="summary-description">No progress recorded yet.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 IronCore Fitness</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

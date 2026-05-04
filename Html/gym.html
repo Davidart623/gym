@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronCore Fitness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="brand">
+            <h1>IronCore</h1>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+        <button class="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+        <nav class="nav-links">
+            <a href="gym.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="plans.html">Plans</a>
+            <a href="daily.html">Daily</a>
+            <a href="progress.html">Progress</a>
+            <a href="gym.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="section-label">Premier Gym Experience</span>
+            <h2>Build strength, confidence and grit with IronCore.</h2>
+            <p class="hero-intro">Abeokuta’s most trusted hybrid fitness program delivering expert coaching, accountability and measurable results.</p>
+            <p class="hero-tagline">Precision coaching, hybrid training, and the support you need to move faster and feel better.</p>
+            <div class="hero-actions">
+                <button id="join-now">Join Now</button>
+                <a href="progress.html" class="secondary-btn">Track Progress</a>
+            </div>
+            <div class="hero-highlights">
+                <div><strong>Expert Trainers</strong> Personalized performance coaching.</div>
+                <div><strong>Progress Tracking</strong> Stay accountable every week.</div>
+                <div><strong>Flexible Plans</strong> Built for every goal and lifestyle.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="track-preview" class="section animate-on-scroll track-progress-section">
+        <div class="track-grid">
+            <div class="track-content">
+                <span class="section-label">Progress Tracking</span>
+                <h2>Choose your goal and track every milestone.</h2>
+                <p>Set your target body type, record your progress, and benefit from a plan designed to keep momentum strong and results visible.</p>
+                <div class="body-goal-list">
+                    <div class="body-goal-card">
+                        <strong>Lean</strong>
+                        <span>Build a defined look with fat loss and tone.</span>
+                    </div>
+                    <div class="body-goal-card">
+                        <strong>Athletic</strong>
+                        <span>Develop strong, balanced conditioning with power and endurance.</span>
+                    </div>
+                    <div class="body-goal-card">
+                        <strong>Strong</strong>
+                        <span>Gain muscle and strength with progressive lifting routines.</span>
+                    </div>
+                </div>
+                <a href="progress.html" class="secondary-btn">Open Progress Tracker</a>
+            </div>
+            <div class="track-image">
+                <img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&w=900&q=80" alt="Progress tracking workout scene" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section animate-on-scroll about-section">
+        <h2>We help you BUILD STRENGTH, CONFIDENCE AND "GRIT" WITH THE MOST COMPREHENSIVE HYBRID PROGRAM</h2>
+        <p>With guidance from our Coaches you will feel safe, build knowledge and reach your fitness goals faster than you ever thought possible.</p>
+        <div class="about-grid">
+            <div class="about-card about-details">
+                <h3>Professional coaching at every step</h3>
+                <p>IronCore combines strength training, mobility, cardio, and recovery work into one hybrid program designed to build resilience and real-world performance.</p>
+                <ul class="feature-list">
+                    <li><strong>Smart workouts:</strong> science-led progressions tailored to your body.</li>
+                    <li><strong>Nutrition support:</strong> fuel your gains with practical meal guidance.</li>
+                    <li><strong>Recovery focus:</strong> mobility, sleep, and injury prevention built in.</li>
+                </ul>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <strong>98%</strong>
+                        <span>Member retention</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>24/7</strong>
+                        <span>Support access</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>5-star</strong>
+                        <span>Coaching reviews</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section dark animate-on-scroll feature-section">
+        <span class="section-label">Core Offerings</span>
+        <h2>Our Elite Fitness Services</h2>
+        <p>Everything you need for sustainable transformation, from coaching to community and recovery.</p>
+        <div class="service-grid">
+            <article class="service-card">
+                <h3>Strength & Conditioning</h3>
+                <p>Build muscle, power, and athletic confidence with structured training cycles.</p>
+            </article>
+            <article class="service-card">
+                <h3>Performance Cardio</h3>
+                <p>High-quality intervals and metabolic conditioning without overtraining.</p>
+            </article>
+            <article class="service-card">
+                <h3>Nutrition Coaching</h3>
+                <p>Personalized, realistic meal plans that support your goals and lifestyle.</p>
+            </article>
+            <article class="service-card">
+                <h3>Small-Group Training</h3>
+                <p>Structured support, accountability, and motivation in a focused group setting.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section animate-on-scroll">
+        <span class="section-label">Pricing</span>
+        <h2>Membership Plans</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Basic</h3>
+                <p class="price">₦10,000 / month</p>
+                <p>Ideal for beginners who want consistent gym access and guided sessions.</p>
+            </div>
+            <div class="card highlight">
+                <h3>Premium</h3>
+                <p class="price">₦20,000 / month</p>
+                <p>Best value for members who want coaching, nutrition guidance, and progress tracking.</p>
+            </div>
+            <div class="card">
+                <h3>VIP</h3>
+                <p class="price">₦35,000 / month</p>
+                <p>Premium support with custom programming, advanced coaching, and priority access.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section accent-section animate-on-scroll">
+        <div class="highlight-flex">
+            <div>
+                <h2>What makes IronCore different</h2>
+                <p>Our hybrid training model blends expert coaching, modern gym tools, and community accountability so you get results that last.</p>
+                <ul class="feature-list feature-list-accent">
+                    <li>Modern strength and conditioning equipment</li>
+                    <li>Hybrid programs for all ages and goals</li>
+                    <li>Progress tracking, weekly coaching check-ins, and accountability</li>
+                </ul>
+            </div>
+            <div class="highlight-image">
+                <img src="https://images.unsplash.com/photo-1517964603305-0cf1a7ca1e2d?auto=format&fit=crop&w=900&q=80" alt="Strong athlete training with coach" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKOUT SLIDER -->
+    <section id="workouts" class="section dark">
+        <h2>Featured Workouts</h2>
+        <div class="slider">
+            <button class="slider-btn prev" aria-label="Previous slide">‹</button>
+            <div class="slider-track">
+                <article class="slide active">
+                    <h3>Strength Circuit</h3>
+                    <p>Build muscle with a high-energy resistance session.</p>
+                </article>
+                <article class="slide">
+                    <h3>Cardio Blast</h3>
+                    <p>Burn calories fast with interval training.</p>
+                </article>
+                <article class="slide">
+                    <h3>Flex & Recover</h3>
+                    <p>Stretch, recover, and stay mobile after a hard week.</p>
+                </article>
+            </div>
+            <button class="slider-btn next" aria-label="Next slide">›</button>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section dark animate-on-scroll contact-section">
+        <h2>Contact Us</h2>
+        <p>📍 Abeokuta Ogun state, Nigeria</p>
+        <p>📞 +234 8166121815</p>
+        <form id="contact-form" class="contact-form">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+        <div class="contact-actions">
+            <a href="https://wa.me/2348166121815?text=Hello%20IronCore%20Fitness%2C%20I%20have%20a%20question." target="_blank" class="whatsapp-btn">Chat on WhatsApp</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 IronCore Fitness</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
