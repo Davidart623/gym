@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Tracker | IronCore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .daily-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        .dashboard-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 22px 45px rgba(15, 23, 42, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 28px 55px rgba(15, 23, 42, 0.12);
+        }
+
+        body.dark-mode .dashboard-card {
+            background: #181818;
+            color: #f4f5f7;
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 18px;
+            font-size: 1.15rem;
+            color: #111;
+        }
+
+        body.dark-mode .dashboard-card h3 {
+            color: #f4f5f7;
+        }
+
+        .daily-quote {
+            background: linear-gradient(135deg, rgba(255, 122, 24, 0.15), rgba(255, 155, 59, 0.1));
+            padding: 24px;
+            border-radius: 20px;
+            border-left: 4px solid #ff7a18;
+            margin-bottom: 28px;
+        }
+
+        body.dark-mode .daily-quote {
+            background: rgba(255, 122, 24, 0.1);
+        }
+
+        .daily-quote p {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin: 0 0 12px 0;
+            color: #111;
+        }
+
+        body.dark-mode .daily-quote p {
+            color: #f4f5f7;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: right;
+        }
+
+        body.dark-mode .quote-author {
+            color: #999;
+        }
+
+        .habit-checklist {
+            display: grid;
+            gap: 14px;
+        }
+
+        .habit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .habit-item:hover {
+            background: #f0f1f3;
+        }
+
+        body.dark-mode .habit-item {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        body.dark-mode .habit-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .habit-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #ff7a18;
+        }
+
+        .habit-item label {
+            flex: 1;
+            cursor: pointer;
+            user-select: none;
+            color: #111;
+        }
+
+        body.dark-mode .habit-item label {
+            color: #f4f5f7;
+        }
+
+        .habit-item input[type="checkbox"]:checked + label {
+            color: #ff7a18;
+            text-decoration: line-through;
+        }
+
+        .workout-suggestion {
+            background: #fff8ef;
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 4px solid #ff7a18;
+        }
+
+        body.dark-mode .workout-suggestion {
+            background: rgba(255, 122, 24, 0.1);
+        }
+
+        .workout-suggestion h4 {
+            margin: 0 0 10px 0;
+            color: #111;
+            font-size: 1rem;
+        }
+
+        body.dark-mode .workout-suggestion h4 {
+            color: #f4f5f7;
+        }
+
+        .workout-suggestion p {
+            margin: 8px 0;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        body.dark-mode .workout-suggestion p {
+            color: #d4d4d4;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stat-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        body.dark-mode .stat-box {
+            background: #222;
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.4rem;
+            color: #ff7a18;
+            margin-bottom: 4px;
+        }
+
+        .stat-box small {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        body.dark-mode .stat-box small {
+            color: #aaa;
+        }
+
+        .quick-calculator {
+            display: grid;
+            gap: 12px;
+        }
+
+        .calc-input {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .calc-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        body.dark-mode .calc-input input {
+            background: #333;
+            color: #f4f5f7;
+            border-color: #555;
+        }
+
+        .calc-result {
+            background: #fff8ef;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: #ff7a18;
+        }
+
+        body.dark-mode .calc-result {
+            background: rgba(255, 122, 24, 0.1);
+            color: #ffb86b;
+        }
+
+        .timer-display {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #111;
+            margin-bottom: 16px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        body.dark-mode .timer-display {
+            color: #f4f5f7;
+        }
+
+        .timer-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .timer-controls button {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #ff7a18;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .timer-controls button:hover {
+            background: #ff9b3b;
+        }
+
+        .timer-controls button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .reset-btn {
+            background: #999 !important;
+            font-size: 0.85rem !important;
+        }
+
+        .reset-btn:hover {
+            background: #777 !important;
+        }
+
+        @media (max-width: 760px) {
+            .daily-dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timer-display {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <h1>IronCore</h1>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+        <button class="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+        <nav class="nav-links">
+            <a href="gym.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="plans.html">Plans</a>
+            <a href="daily.html">Daily</a>
+            <a href="progress.html">Progress</a>
+            <a href="gym.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero secondary">
+        <div class="hero-text">
+            <h2>Your Daily Fitness Companion</h2>
+            <p>Track habits, log workouts, and stay motivated with your daily fitness dashboard.</p>
+            <p class="hero-tagline">Use this tool daily to keep your goals on track and celebrate small wins.</p>
+        </div>
+    </section>
+
+    <section class="section animate-on-scroll">
+        <div class="daily-quote">
+            <p id="daily-motivational-quote">"Your body is capable of amazing things. Start today."</p>
+            <div class="quote-author">— IronCore Fitness</div>
+        </div>
+
+        <div class="daily-dashboard">
+            <!-- Daily Habits -->
+            <div class="dashboard-card">
+                <h3>Daily Habits ✓</h3>
+                <div class="habit-checklist">
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-water" class="habit-check">
+                        <label for="habit-water">Drink 8+ glasses of water</label>
+                    </div>
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-stretch" class="habit-check">
+                        <label for="habit-stretch">10 min stretch or mobility</label>
+                    </div>
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-sleep" class="habit-check">
+                        <label for="habit-sleep">7+ hours sleep</label>
+                    </div>
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-workout" class="habit-check">
+                        <label for="habit-workout">Completed workout</label>
+                    </div>
+                    <div class="habit-item">
+                        <input type="checkbox" id="habit-rest" class="habit-check">
+                        <label for="habit-rest">Recovery day taken</label>
+                    </div>
+                </div>
+                <div class="stats-grid" style="margin-top: 16px;">
+                    <div class="stat-box">
+                        <strong id="habits-complete">0</strong>
+                        <small>Completed</small>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="habits-streak">0</strong>
+                        <small>Day streak</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Workout -->
+            <div class="dashboard-card">
+                <h3>Today's Suggested Workout</h3>
+                <div class="workout-suggestion">
+                    <h4 id="workout-title">Strength Circuit</h4>
+                    <p id="workout-description">4 rounds, 45s work / 15s rest</p>
+                    <p><strong>Focus:</strong> <span id="workout-focus">Lower body and core</span></p>
+                    <p><strong>Duration:</strong> <span id="workout-duration">30 minutes</span></p>
+                </div>
+                <button class="submit-btn" style="width: 100%; margin-top: 16px;" onclick="logWorkout()">Log This Workout</button>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-card">
+                <h3>Your Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <strong id="total-workouts">0</strong>
+                        <small>Total workouts</small>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="this-week">0</strong>
+                        <small>This week</small>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="current-weight">—</strong>
+                        <small>Current weight (kg)</small>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="goal-weight">—</strong>
+                        <small>Goal weight (kg)</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Macro Calculator -->
+            <div class="dashboard-card">
+                <h3>Quick Calorie Calculator</h3>
+                <div class="quick-calculator">
+                    <div class="calc-input">
+                        <input type="number" id="calc-weight" placeholder="Weight (kg)" min="30" max="300">
+                    </div>
+                    <div class="calc-input">
+                        <select id="calc-activity" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                            <option>Sedentary</option>
+                            <option>Light activity</option>
+                            <option>Moderate</option>
+                            <option>Very active</option>
+                        </select>
+                    </div>
+                    <button class="submit-btn" style="width: 100%;" onclick="calculateCalories()">Calculate BMR</button>
+                    <div id="calc-result" class="calc-result" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Workout Timer -->
+            <div class="dashboard-card">
+                <h3>Workout Timer</h3>
+                <div class="timer-display" id="timer-display">00:00</div>
+                <div class="timer-controls">
+                    <button onclick="startTimer()">Start</button>
+                    <button onclick="pauseTimer()">Pause</button>
+                </div>
+                <div class="timer-controls">
+                    <input type="number" id="timer-minutes" placeholder="Minutes" min="0" max="60" value="30" style="padding: 8px; border: 1px solid #ddd; border-radius: 8px;">
+                    <button class="reset-btn" onclick="resetTimer()">Reset</button>
+                </div>
+            </div>
+
+            <!-- Daily Challenge -->
+            <div class="dashboard-card">
+                <h3>Daily Challenge 💪</h3>
+                <div class="workout-suggestion">
+                    <h4 id="challenge-title">Push-up Challenge</h4>
+                    <p id="challenge-description">Do 5 sets of max reps. Rest 2 minutes between sets.</p>
+                    <p style="margin-top: 12px; font-size: 0.9rem; color: #666;">
+                        <strong>Reward:</strong> <span id="challenge-reward">+50 XP</span>
+                    </p>
+                </div>
+                <button class="submit-btn" style="width: 100%; margin-top: 16px;" onclick="completeChallenge()">Mark as Complete</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 IronCore Fitness</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Daily Motivational Quotes
+        const quotes = [
+            { text: "Your body is capable of amazing things. Start today.", author: "IronCore" },
+            { text: "The only bad workout is the one that didn't happen.", author: "Motivation" },
+            { text: "Consistency beats intensity every time.", author: "Fitness Truth" },
+            { text: "Progress, not perfection, is the goal.", author: "Coach's Wisdom" },
+            { text: "Strong is the new skinny. Build yourself up.", author: "Empowerment" },
+            { text: "Your future self will thank you for the work you put in today.", author: "Inspiration" },
+            { text: "Pain is weakness leaving the body.", author: "Legend" },
+            { text: "The hardest step is always the first one.", author: "Truth" }
+        ];
+
+        function initDailyPage() {
+            displayQuote();
+            loadHabits();
+            generateDailyWorkout();
+            loadStats();
+            generateDailyChallenge();
+            loadProgressData();
+        }
+
+        function displayQuote() {
+            const today = new Date().toDateString();
+            let stored = JSON.parse(localStorage.getItem('daily-quote-data') || '{}');
+            if (stored.date !== today) {
+                const quote = quotes[Math.floor(Math.random() * quotes.length)];
+                stored = { date: today, quote: quote };
+                localStorage.setItem('daily-quote-data', JSON.stringify(stored));
+            }
+            const quoteEl = document.getElementById('daily-motivational-quote');
+            quoteEl.textContent = `"${stored.quote.text}"`;
+            document.querySelector('.quote-author').textContent = `— ${stored.quote.author}`;
+        }
+
+        function loadHabits() {
+            const habits = JSON.parse(localStorage.getItem('daily-habits') || '{}');
+            const today = new Date().toDateString();
+            if (!habits[today]) {
+                habits[today] = {};
+            }
+            document.querySelectorAll('.habit-check').forEach(checkbox => {
+                checkbox.checked = habits[today][checkbox.id] || false;
+                checkbox.addEventListener('change', () => saveHabit(checkbox.id, checkbox.checked));
+            });
+            updateHabitCount();
+        }
+
+        function saveHabit(id, checked) {
+            const habits = JSON.parse(localStorage.getItem('daily-habits') || '{}');
+            const today = new Date().toDateString();
+            if (!habits[today]) habits[today] = {};
+            habits[today][id] = checked;
+            localStorage.setItem('daily-habits', JSON.stringify(habits));
+            updateHabitCount();
+        }
+
+        function updateHabitCount() {
+            const today = new Date().toDateString();
+            const habits = JSON.parse(localStorage.getItem('daily-habits') || '{}');
+            const todayHabits = habits[today] || {};
+            const completed = Object.values(todayHabits).filter(v => v).length;
+            document.getElementById('habits-complete').textContent = completed;
+        }
+
+        function generateDailyWorkout() {
+            const workouts = [
+                { title: 'Strength Circuit', desc: '4 rounds, 45s work / 15s rest', focus: 'Full body', duration: '30 minutes' },
+                { title: 'Cardio Blast', desc: '8 x 1 minute hard, 1 minute recovery', focus: 'Cardiovascular', duration: '25 minutes' },
+                { title: 'Lower Body Power', desc: '5 sets x 5 reps, heavy weight', focus: 'Legs', duration: '35 minutes' },
+                { title: 'Upper Body Hypertrophy', desc: '4 sets x 8-10 reps', focus: 'Chest and back', duration: '40 minutes' },
+                { title: 'Core & Mobility', desc: '3 rounds circuit + stretching', focus: 'Core and flexibility', duration: '20 minutes' }
+            ];
+            const workout = workouts[Math.floor(Math.random() * workouts.length)];
+            document.getElementById('workout-title').textContent = workout.title;
+            document.getElementById('workout-description').textContent = workout.desc;
+            document.getElementById('workout-focus').textContent = workout.focus;
+            document.getElementById('workout-duration').textContent = workout.duration;
+        }
+
+        function logWorkout() {
+            const workouts = JSON.parse(localStorage.getItem('logged-workouts') || '[]');
+            workouts.push({ date: new Date().toISOString(), title: document.getElementById('workout-title').textContent });
+            localStorage.setItem('logged-workouts', JSON.stringify(workouts));
+            alert('Workout logged! Great job today! 💪');
+            loadStats();
+        }
+
+        function loadProgressData() {
+            const progress = JSON.parse(localStorage.getItem('progress-tracker') || '{}');
+            if (progress.currentWeight) {
+                document.getElementById('current-weight').textContent = progress.currentWeight;
+            }
+            if (progress.goalWeight) {
+                document.getElementById('goal-weight').textContent = progress.goalWeight;
+            }
+        }
+
+        function loadStats() {
+            const workouts = JSON.parse(localStorage.getItem('logged-workouts') || '[]');
+            document.getElementById('total-workouts').textContent = workouts.length;
+            const thisWeek = workouts.filter(w => {
+                const date = new Date(w.date);
+                const weekAgo = new Date();
+                weekAgo.setDate(weekAgo.getDate() - 7);
+                return date > weekAgo;
+            }).length;
+            document.getElementById('this-week').textContent = thisWeek;
+        }
+
+        function calculateCalories() {
+            const weight = parseFloat(document.getElementById('calc-weight').value);
+            const activity = document.getElementById('calc-activity').value;
+            if (!weight) {
+                alert('Please enter your weight');
+                return;
+            }
+            const bmr = weight * 24;
+            const multipliers = { 'Sedentary': 1.2, 'Light activity': 1.375, 'Moderate': 1.55, 'Very active': 1.725 };
+            const tdee = Math.round(bmr * multipliers[activity]);
+            const resultEl = document.getElementById('calc-result');
+            resultEl.textContent = `Daily intake: ${tdee} calories (${(tdee * 0.4).toFixed(0)}g protein)`;
+            resultEl.style.display = 'block';
+        }
+
+        let timerInterval;
+        let timerSeconds = 0;
+
+        function startTimer() {
+            if (timerInterval) return;
+            const minutes = parseInt(document.getElementById('timer-minutes').value) || 30;
+            if (timerSeconds === 0) timerSeconds = minutes * 60;
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                updateTimerDisplay();
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    alert('Workout complete! Great effort! 💪');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerSeconds = 0;
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            document.getElementById('timer-display').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function generateDailyChallenge() {
+            const challenges = [
+                { title: 'Push-up Challenge', desc: 'Do 5 sets of max reps. Rest 2 minutes between sets.', reward: '+50 XP' },
+                { title: 'Plank Challenge', desc: 'Hold for max time. Record your personal best.', reward: '+40 XP' },
+                { title: 'Squat Challenge', desc: '100 squats for time. No time limit.', reward: '+60 XP' },
+                { title: 'Running Challenge', desc: '1 mile run as fast as possible.', reward: '+55 XP' },
+                { title: 'Burpee Challenge', desc: '50 burpees for time. Rest as needed.', reward: '+70 XP' }
+            ];
+            const challenge = challenges[Math.floor(Math.random() * challenges.length)];
+            document.getElementById('challenge-title').textContent = challenge.title;
+            document.getElementById('challenge-description').textContent = challenge.desc;
+            document.getElementById('challenge-reward').textContent = challenge.reward;
+        }
+
+        function completeChallenge() {
+            alert('Challenge completed! You earned XP and bragging rights! 🏆');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initDailyPage);
+    </script>
+</body>
+</html>

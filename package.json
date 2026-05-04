@@ -1,0 +1,12 @@
+{
+  "name": "ironcore-fitness-site",
+  "version": "1.0.0",
+  "description": "IronCore Fitness site with a simple backend for contact form submissions.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.4"
+  }
+}
